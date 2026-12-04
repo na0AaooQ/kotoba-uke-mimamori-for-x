@@ -1168,6 +1168,38 @@ function testNavigationAccessibilityAndAboutV2() {
     const privacy = readDoc(`${prefix}privacy.html`);
     assert.ok(about.includes('href="./manual.html#distance-terms"'));
     assert.ok(manual.includes('id="distance-terms"'));
+    const features = /<section id="features">([\s\S]*?)<\/section>/u.exec(about)?.[1];
+    const rules = /<section id="rules"[^>]*>([\s\S]*?)<\/section>/u.exec(about)?.[1];
+    assert.ok(features);
+    assert.ok(rules);
+    const normalize = (value) => value.replace(/\s+/gu, ' ');
+    if (prefix) {
+      assertIncludesAll(normalize(features), [
+        'When both the extension and the &quot;Words you&apos;d like some distance from&quot; feature are turned on, a cushion may appear before you read an eligible post that contains any of your enabled entries.',
+        'This feature is not intended to judge whether the registered words are good or bad, or to judge the people who posted them.',
+        'href="./manual.html#distance-terms"'
+      ]);
+      assertIncludesAll(normalize(rules), [
+        'Separately from fixed rule-based detection, the &quot;Words you&apos;d like some distance from&quot; feature checks within your browser whether an eligible post contains any of your enabled entries.'
+      ]);
+      assert.equal(
+        features.includes('A cushion is shown before reading posts that contain registered text.'),
+        false
+      );
+    } else {
+      assertIncludesAll(normalize(features), [
+        '拡張機能と「距離を置きたい言葉」機能がONのとき、個別にONにした登録内容を含む判定対象の投稿には、読む前にワンクッションが表示される場合があります。',
+        '登録した言葉や投稿者の善悪を判断するものではありません。',
+        'href="./manual.html#distance-terms"'
+      ]);
+      assertIncludesAll(normalize(rules), [
+        '「距離を置きたい言葉」機能では、固定ルールによる判定とは別に、個別にONにした登録内容が判定対象の投稿本文に含まれているかをブラウザ内で確認します。'
+      ]);
+      assert.equal(
+        features.includes('登録した言葉を含む投稿には、読む前にワンクッションを表示します。'),
+        false
+      );
+    }
     const privacyLabel = prefix ? 'Privacy Policy' : 'プライバシーポリシー';
     const privacySection = /<section id="privacy">[\s\S]*?<\/section>/u.exec(about)?.[0];
     assert.ok(
