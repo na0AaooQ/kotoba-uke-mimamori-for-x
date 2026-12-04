@@ -229,6 +229,7 @@ function runTests() {
   testEnglishProtectYourHeartGuide();
   testDocumentLastUpdatedDates();
   testProtectYourHeartEntryLinks();
+  testNavigationAccessibilityAndAboutV2();
 
   console.log('All docs tests passed.');
 }
@@ -514,8 +515,8 @@ function testStep8ManualImageUpdates() {
     '※画面内のバージョン番号は画面撮影時点のものです。バージョン番号の違いは操作方法に影響ありません。';
   const englishVersionNote =
     'Note: The version number shown in screenshots reflects the version at the time of capture and does not affect these instructions.';
-  const japaneseManualDate = '最終更新日：<time datetime="2026-09-19">2026年9月19日</time>';
-  const englishManualDate = 'Last updated: <time datetime="2026-09-19">September 19, 2026</time>';
+  const japaneseManualDate = '最終更新日：<time datetime="2026-12-04">2026年12月4日</time>';
+  const englishManualDate = 'Last updated: <time datetime="2026-12-04">December 4, 2026</time>';
 
   assertOrderedIncludes(jaManual, [
     './assets/img/manual/029_manual-popup-ja-off-auto.png',
@@ -549,7 +550,7 @@ function testStep8ManualImageUpdates() {
       '<a href="https://na0aaooq.github.io/kotoba-uke-mimamori-for-x/en/protect-your-heart.html" target="_blank" rel="noopener noreferrer">Learn more about protecting your peace of mind</a>'
     )
   );
-  assert.ok(enManual.includes('<h3>Detailed settings</h3>'));
+  assert.ok(enManual.includes('<h2>4. Review detailed settings</h2>'));
   assert.ok(enManual.includes('Select &quot;Open detailed settings&quot; in the popup'));
   assert.ok(
     enManual.includes(
@@ -899,12 +900,12 @@ function testProtectYourHeartGuide() {
   );
   assert.ok(html.includes('<h1>ことばうけみまもりで心を守る使い方</h1>'));
   assert.ok(html.includes('「今は見ない」「届いた言葉から少し距離を置く」という選択について'));
-  assert.ok(html.includes('最終更新日：<time datetime="2026-07-16">2026年7月16日</time>'));
+  assert.ok(html.includes('最終更新日：<time datetime="2026-12-04">2026年12月4日</time>'));
   assert.ok(html.includes('X公式ヘルプ確認日：<time datetime="2026-07-15">2026年7月15日</time>'));
   assert.equal((html.match(/<h1>/gu) ?? []).length, 1);
   assert.ok(html.includes('class="toc" aria-labelledby="protect-your-heart-toc-title"'));
   assert.ok(html.includes('<h2 id="protect-your-heart-toc-title">目次</h2>'));
-  assert.ok(html.includes('<h2>おわりに</h2>'));
+  assert.ok(html.includes('<h2>10. おわりに</h2>'));
   assert.ok(html.includes('<script src="./assets/js/theme-switcher.js"></script>'));
   assert.ok(html.includes('<link rel="stylesheet" href="./assets/css/style.css">'));
   assertThemeToggle(html, `./${THEME_SWITCHER_SCRIPT_PATH}`, {
@@ -961,14 +962,14 @@ function testEnglishProtectYourHeartGuide() {
       'Choosing Not to Read Something Right Away, and Taking Some Distance from the Words You Receive'
     )
   );
-  assert.ok(html.includes('Last updated: <time datetime="2026-07-16">July 16, 2026</time>'));
+  assert.ok(html.includes('Last updated: <time datetime="2026-12-04">December 4, 2026</time>'));
   assert.ok(
     html.includes('X Help Center checked on: <time datetime="2026-07-16">July 16, 2026</time>')
   );
   assert.equal((html.match(/<h1>/gu) ?? []).length, 1);
   assert.ok(html.includes('class="toc" aria-labelledby="protect-your-heart-toc-title"'));
   assert.ok(html.includes('<h2 id="protect-your-heart-toc-title">Table of Contents</h2>'));
-  assert.ok(html.includes('<h2>Closing</h2>'));
+  assert.ok(html.includes('<h2>10. Closing</h2>'));
   assert.ok(html.includes('<script src="../assets/js/theme-switcher.js"></script>'));
   assert.ok(html.includes('<link rel="stylesheet" href="../assets/css/style.css">'));
   assertThemeToggle(html, `../${THEME_SWITCHER_SCRIPT_PATH}`, {
@@ -1016,11 +1017,11 @@ function testDocumentLastUpdatedDates() {
     const html = readDoc(pagePath);
     const date =
       pagePath === 'manual.html'
-        ? '最終更新日：<time datetime="2026-09-19">2026年9月19日</time>'
+        ? '最終更新日：<time datetime="2026-12-04">2026年12月4日</time>'
         : pagePath === 'privacy.html'
           ? '最終更新日：<time datetime="2026-09-10">2026年9月10日</time>'
           : pagePath !== 'disclaimer.html'
-            ? '最終更新日：<time datetime="2026-07-21">2026年7月21日</time>'
+            ? '最終更新日：<time datetime="2026-12-04">2026年12月4日</time>'
             : '最終更新日：<time datetime="2026-06-16">2026年6月16日</time>';
 
     assert.equal(countOccurrences(html, date), 1);
@@ -1031,11 +1032,11 @@ function testDocumentLastUpdatedDates() {
     const html = readDoc(pagePath);
     const date =
       pagePath === 'en/manual.html'
-        ? 'Last updated: <time datetime="2026-09-19">September 19, 2026</time>'
+        ? 'Last updated: <time datetime="2026-12-04">December 4, 2026</time>'
         : pagePath === 'en/privacy.html'
           ? 'Last updated: <time datetime="2026-09-10">September 10, 2026</time>'
           : pagePath !== 'en/disclaimer.html'
-            ? 'Last updated: <time datetime="2026-07-21">July 21, 2026</time>'
+            ? 'Last updated: <time datetime="2026-12-04">December 4, 2026</time>'
             : 'Last updated: <time datetime="2026-06-16">June 16, 2026</time>';
 
     assert.equal(countOccurrences(html, date), 1);
@@ -1060,6 +1061,152 @@ function testProtectYourHeartEntryLinks() {
         '<a href="./protect-your-heart.html" target="_blank" rel="noopener noreferrer">How to Protect Your Peace of Mind</a>'
       )
     );
+  }
+}
+
+function testNavigationAccessibilityAndAboutV2() {
+  const manualIds = [
+    'store-install',
+    'pin-extension',
+    'popup-settings',
+    'options',
+    'cushion',
+    'collapsed',
+    'show-content',
+    'troubleshooting',
+    'values'
+  ];
+  const manualChildren = {
+    options: ['distance-terms', 'distance-terms-recovery'],
+    cushion: ['cushion-guidance']
+  };
+  const protectChildren = {
+    'repeated-contact': ['repeated-unwanted-dms'],
+    'x-safety-features': ['mute', 'block', 'direct-messages', 'reporting'],
+    'x-help-and-related-pages': [
+      'visibility-and-contact',
+      'reporting-and-x-rules',
+      'related-pages',
+      'support-resources'
+    ]
+  };
+
+  for (const prefix of ['', 'en/']) {
+    for (const [page, ids, children, tocId] of [
+      ['manual.html', manualIds, manualChildren, 'manual-toc-title'],
+      [
+        'protect-your-heart.html',
+        [...PROTECT_YOUR_HEART_SECTION_IDS, 'conclusion'],
+        protectChildren,
+        'protect-your-heart-toc-title'
+      ]
+    ]) {
+      const html = readDoc(prefix + page);
+      const toc = /<(?:section|nav) class="toc"[^>]*>[\s\S]*?<\/(?:section|nav)>/u.exec(html)?.[0];
+      assert.ok(toc);
+      const rows = [
+        ...toc.matchAll(
+          /<li>\s*<a href="#([^"]+)">([^<]+)<\/a>(?:\s*<ul class="toc-sublist">([\s\S]*?)<\/ul>)?\s*<\/li>/gu
+        )
+      ];
+      assert.deepEqual(
+        rows.map((row) => row[1]),
+        ids
+      );
+      for (const [index, row] of rows.entries()) {
+        const id = row[1];
+        const section = new RegExp(`<section id="${id}"[^>]*>([\\s\\S]*?)</section>`, 'u').exec(
+          html
+        )?.[1];
+        assert.ok(section, `${page}: missing section ${id}`);
+        assert.ok(section.includes(`<h2>${row[2]}</h2>`));
+        assert.ok(row[2].startsWith(`${index + 1}. `));
+        const actualChildren = [...(row[3] ?? '').matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/gu)];
+        assert.deepEqual(
+          actualChildren.map((child) => child[1]),
+          children[id] ?? []
+        );
+        for (const child of actualChildren) {
+          assert.ok(section.includes(`<h3 id="${child[1]}">${child[2]}</h3>`));
+        }
+        if (id !== 'conclusion') {
+          assert.match(
+            section,
+            new RegExp(`<p class="back-to-toc"><a href="#${tocId}">[^<]+</a></p>\\s*$`, 'u')
+          );
+        }
+      }
+      assert.equal(countOccurrences(html, `class="back-to-toc"`), 9);
+      const allIds = [...html.matchAll(/\bid="([^"]+)"/gu)].map((match) => match[1]);
+      assert.equal(new Set(allIds).size, allIds.length, `${prefix + page}: duplicate IDs`);
+      for (const match of toc.matchAll(/href="#([^"]+)"/gu)) assert.ok(allIds.includes(match[1]));
+      assert.equal(/<iframe\b|<video\b|<embed\b/iu.test(html), false);
+      const scripts = [...html.matchAll(/<script\b[^>]*src="([^"]+)"/gu)].map((match) => match[1]);
+      assert.deepEqual(
+        scripts,
+        page === 'manual.html'
+          ? [
+              `${prefix ? '../' : './'}assets/js/theme-switcher.js`,
+              `${prefix ? '../' : './'}assets/js/manual-image-modal.js`
+            ]
+          : [`${prefix ? '../' : './'}assets/js/theme-switcher.js`]
+      );
+      if (page === 'manual.html') {
+        assert.ok(toc.includes('<a href="./protect-your-heart.html">'));
+        assert.equal(
+          fs.existsSync(path.join(__dirname, '..', 'docs', prefix, 'protect-your-heart.html')),
+          true
+        );
+      } else {
+        assert.ok(html.indexOf('class="quick-guide"') < html.indexOf('class="toc"'));
+        assert.ok(html.includes('id="quick-guide-title"'));
+        assert.ok(html.includes('id="conclusion"'));
+      }
+    }
+    const about = readDoc(`${prefix}about.html`);
+    const manual = readDoc(`${prefix}manual.html`);
+    const privacy = readDoc(`${prefix}privacy.html`);
+    assert.ok(about.includes('href="./manual.html#distance-terms"'));
+    assert.ok(manual.includes('id="distance-terms"'));
+    const privacyLabel = prefix ? 'Privacy Policy' : 'プライバシーポリシー';
+    const privacySection = /<section id="privacy">[\s\S]*?<\/section>/u.exec(about)?.[0];
+    assert.ok(
+      privacySection?.includes(
+        `<a href="./privacy.html" target="_blank" rel="noopener noreferrer">${privacyLabel}</a>`
+      )
+    );
+    assert.ok(
+      manual.includes(
+        prefix
+          ? 'When Kotoba Uke Mimamori is enabled, it can show a gentle cushion for posts'
+          : '「ことばうけみまもり」を有効にすると、X（旧Twitter）上の心に負荷がかかる可能性のある投稿について、読むか、今は読まないかを選ぶためのワンクッションを表示できます。'
+      )
+    );
+    assert.ok(privacy.includes('<html lang='));
+    assert.equal(/<iframe\b|<video\b|<embed\b/iu.test(about), false);
+    assert.deepEqual(
+      [...about.matchAll(/<script\b[^>]*src="([^"]+)"/gu)].map((m) => m[1]),
+      [`${prefix ? '../' : './'}assets/js/theme-switcher.js`]
+    );
+    if (prefix) {
+      assertIncludesAll(about, [
+        'id="protect-your-heart-title"',
+        '<a href="./protect-your-heart.html">How to Protect Your Peace of Mind with Kotoba Uke Mimamori</a>',
+        'fixed rule-based detection',
+        'Registered words and match results are not sent to external servers',
+        'post text remains blurred',
+        'and their settings are stored within your browser'
+      ]);
+      assert.equal(about.includes('The only saved settings are'), false);
+    } else {
+      assertIncludesAll(about, [
+        '固定ルールによる判定とは別に',
+        '登録した言葉や一致結果を外部サーバーへ送信することはありません',
+        '投稿本文のぼかしを維持',
+        '登録した「距離を置きたい言葉」とその設定は、ブラウザ内に保存されます'
+      ]);
+      assert.equal(about.includes('現時点で保存する設定値は'), false);
+    }
   }
 }
 
