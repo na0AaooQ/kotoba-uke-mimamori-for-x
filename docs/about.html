@@ -23,6 +23,7 @@
       href="https://na0aaooq.github.io/kotoba-uke-mimamori-for-x/en/about.html"
     >
     <script src="./assets/js/theme-switcher.js"></script>
+    <script src="./assets/js/demo-video.js" defer></script>
     <link rel="stylesheet" href="./assets/css/style.css">
   </head>
   <body>
@@ -51,14 +52,38 @@
         <p class="lead">
           「ことばうけみまもり｜Xことばに心のワンクッション」は、X（旧Twitter）で届く言葉に対して、読む前に少しだけ距離を置き、読むか、今は読まないかを選べるようにするGoogle Chrome拡張機能です。
         </p>
-        <p class="last-updated">最終更新日：<time datetime="2026-12-04">2026年12月4日</time></p>
+        <p class="last-updated">最終更新日：<time datetime="2026-12-05">2026年12月5日</time></p>
+        <p><a href="#about-toc-title">↓ 目次を見る</a></p>
       </header>
 
       <main class="content-card">
 
+        <section id="demo-video" class="demo-video" aria-labelledby="demo-video-title">
+          <h2 id="demo-video-title">操作イメージ動画</h2>
+          <p>「ことばうけみまもり」のワンクッションの操作イメージを、短い動画で確認できます。</p>
+          <p>動画は、利用者様が表示を選択した場合にのみ読み込まれます。動画を表示すると、YouTubeおよび関連サービスに接続し、IPアドレスやブラウザに関する情報などが送信される場合があります。また、Cookieや類似の技術が使用される場合があります。</p>
+          <p>動画の埋め込みには、YouTubeのプライバシー強化モードを使用しています。</p>
+          <p>詳しくは、<a href="./privacy.html#youtube-embedded-video" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>および<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleのプライバシーポリシー</a>をご確認ください。</p>
+          <div class="demo-video__controls" hidden><button type="button" data-video-hide>動画を閉じる</button></div>
+          <div class="demo-video__stage" data-video-stage>
+            <div class="demo-video__placeholder" data-video-placeholder>
+              <div data-video-action hidden>
+                <button type="button" data-video-show aria-describedby="demo-video-connection">同意して動画を表示する</button>
+                <p id="demo-video-connection">ボタンを押すまで、動画プレーヤーはYouTubeへ接続しません。</p>
+              </div>
+              <p data-video-message role="status">動画を表示できない場合は、下の直接リンクをご利用ください。</p>
+            </div>
+          </div>
+          <p><a href="https://youtu.be/YwD8iIp97kE" target="_blank" rel="noopener noreferrer">YouTubeで動画を見る</a>（別タブで開きます）</p>
+          <p>動画は自動再生されません。表示後に、YouTubeプレーヤーの再生ボタンを押してご覧ください。</p>
+          <p>動画内の画面や操作方法は、現在のバージョンと一部異なる場合があります。</p>
+          <p>動画を視聴しなくても、本文や<a href="./manual.html">操作マニュアル</a>で使い方をご確認いただけます。</p>
+        </section>
+
         <section class="toc" aria-labelledby="about-toc-title">
           <h2 id="about-toc-title">目次</h2>
           <ul>
+            <li><a href="#demo-video">操作イメージ動画</a></li>
             <li><a href="#purpose">1. 本ツールが目指すこと</a></li>
             <li><a href="#protect">2. 守りたい場面</a></li>
             <li><a href="#attribute-attack">3. 属性攻撃について</a></li>
