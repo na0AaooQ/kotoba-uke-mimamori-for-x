@@ -23,6 +23,7 @@
       href="https://na0aaooq.github.io/kotoba-uke-mimamori-for-x/en/manual.html"
     >
     <script src="../assets/js/theme-switcher.js"></script>
+    <script src="../assets/js/demo-video.js" defer></script>
     <link rel="stylesheet" href="../assets/css/style.css">
   </head>
   <body>
@@ -53,14 +54,39 @@
           on X that may feel emotionally heavy, allowing you to choose whether to
           read the content or not read it now.
         </p>
-        <p class="last-updated">Last updated: <time datetime="2026-12-04">December 4, 2026</time></p>
+        <p class="last-updated">Last updated: <time datetime="2026-12-06">December 6, 2026</time></p>
+        <p><a href="#manual-toc-title">↓ View contents</a></p>
       </header>
 
       <main class="content-card">
 
+        <section id="demo-video" class="demo-video" aria-labelledby="demo-video-title">
+          <h2 id="demo-video-title">Demo Video</h2>
+          <p>Watch a short video to see how the Kotoba Uke Mimamori cushion works.</p>
+          <p>This video shows the Japanese version of the interface.</p>
+          <p>The video player is loaded only when you choose to display it. Displaying the video connects your browser to YouTube and related services. Information such as your IP address and browser information may be shared, and cookies or similar technologies may be used.</p>
+          <p>The embedded video uses YouTube&apos;s Privacy Enhanced Mode.</p>
+          <p>For more information, please see our <a href="./privacy.html#youtube-embedded-video" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and the <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+          <div class="demo-video__controls" hidden><button type="button" data-video-hide>Hide video</button></div>
+          <div class="demo-video__stage" data-video-stage>
+            <div class="demo-video__placeholder" data-video-placeholder>
+              <div data-video-action hidden>
+                <button type="button" data-video-show aria-describedby="demo-video-connection">Agree and show video</button>
+                <p id="demo-video-connection">The video player does not connect to YouTube until you select this button.</p>
+              </div>
+              <p data-video-message role="status">If the video cannot be displayed, please use the direct link below.</p>
+            </div>
+          </div>
+          <p><a href="https://youtu.be/YwD8iIp97kE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a> (opens in a new tab)</p>
+          <p>The video does not play automatically. Once the player is displayed, select its play button to watch the video.</p>
+          <p>The screens and steps shown in the video may differ slightly from the current version.</p>
+          <p>You can also learn how to use the extension from the written explanations and images on this page without watching the video.</p>
+        </section>
+
         <section class="toc" aria-labelledby="manual-toc-title">
           <h2 id="manual-toc-title">Contents</h2>
           <ul>
+            <li><a href="#demo-video">Demo Video</a></li>
             <li><a href="#store-install">1. Add the extension from the Chrome Web Store</a></li>
             <li><a href="#pin-extension">2. Pin the extension icon to the toolbar</a></li>
             <li><a href="#popup-settings">3. Change ON/OFF, display language, and sensitivity in the popup</a></li>

@@ -731,3 +731,70 @@ blockquote p + p {
     border-radius: 12px;
   }
 }
+
+.demo-video {
+  margin-bottom: 30px;
+}
+
+.demo-video h2 {
+  margin-top: 0;
+}
+
+.demo-video__controls {
+  margin-top: 16px;
+  text-align: right;
+}
+
+.demo-video__stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.demo-video__placeholder {
+  align-self: center;
+  min-width: 0;
+  padding: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.demo-video button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.demo-video button:hover {
+  background: var(--surface-subtle);
+}
+
+.demo-video__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+}
+
+@media print {
+  .demo-video__controls,
+  .demo-video__stage {
+    display: none;
+  }
+}
