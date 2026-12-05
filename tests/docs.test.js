@@ -516,8 +516,8 @@ function testStep8ManualImageUpdates() {
     '※画面内のバージョン番号は画面撮影時点のものです。バージョン番号の違いは操作方法に影響ありません。';
   const englishVersionNote =
     'Note: The version number shown in screenshots reflects the version at the time of capture and does not affect these instructions.';
-  const japaneseManualDate = '最終更新日：<time datetime="2026-12-05">2026年12月5日</time>';
-  const englishManualDate = 'Last updated: <time datetime="2026-12-05">December 5, 2026</time>';
+  const japaneseManualDate = '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>';
+  const englishManualDate = 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>';
 
   assertOrderedIncludes(jaManual, [
     './assets/img/manual/029_manual-popup-ja-off-auto.png',
@@ -901,7 +901,7 @@ function testProtectYourHeartGuide() {
   );
   assert.ok(html.includes('<h1>ことばうけみまもりで心を守る使い方</h1>'));
   assert.ok(html.includes('「今は見ない」「届いた言葉から少し距離を置く」という選択について'));
-  assert.ok(html.includes('最終更新日：<time datetime="2026-12-05">2026年12月5日</time>'));
+  assert.ok(html.includes('最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'));
   assert.ok(html.includes('X公式ヘルプ確認日：<time datetime="2026-07-15">2026年7月15日</time>'));
   assert.equal((html.match(/<h1>/gu) ?? []).length, 1);
   assert.ok(html.includes('class="toc" aria-labelledby="protect-your-heart-toc-title"'));
@@ -963,7 +963,7 @@ function testEnglishProtectYourHeartGuide() {
       'Choosing Not to Read Something Right Away, and Taking Some Distance from the Words You Receive'
     )
   );
-  assert.ok(html.includes('Last updated: <time datetime="2026-12-05">December 5, 2026</time>'));
+  assert.ok(html.includes('Last updated: <time datetime="2026-12-06">December 6, 2026</time>'));
   assert.ok(
     html.includes('X Help Center checked on: <time datetime="2026-07-16">July 16, 2026</time>')
   );
@@ -1018,11 +1018,11 @@ function testDocumentLastUpdatedDates() {
     const html = readDoc(pagePath);
     const date =
       pagePath === 'manual.html'
-        ? '最終更新日：<time datetime="2026-12-05">2026年12月5日</time>'
+        ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
         : pagePath === 'privacy.html'
-          ? '最終更新日：<time datetime="2026-12-05">2026年12月5日</time>'
+          ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
           : pagePath !== 'disclaimer.html'
-            ? '最終更新日：<time datetime="2026-12-05">2026年12月5日</time>'
+            ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
             : '最終更新日：<time datetime="2026-06-16">2026年6月16日</time>';
 
     assert.equal(countOccurrences(html, date), 1);
@@ -1033,11 +1033,11 @@ function testDocumentLastUpdatedDates() {
     const html = readDoc(pagePath);
     const date =
       pagePath === 'en/manual.html'
-        ? 'Last updated: <time datetime="2026-12-05">December 5, 2026</time>'
+        ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
         : pagePath === 'en/privacy.html'
-          ? 'Last updated: <time datetime="2026-12-05">December 5, 2026</time>'
+          ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
           : pagePath !== 'en/disclaimer.html'
-            ? 'Last updated: <time datetime="2026-12-05">December 5, 2026</time>'
+            ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
             : 'Last updated: <time datetime="2026-06-16">June 16, 2026</time>';
 
     assert.equal(countOccurrences(html, date), 1);
