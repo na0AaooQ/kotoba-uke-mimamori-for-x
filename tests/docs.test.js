@@ -230,6 +230,7 @@ function runTests() {
   testDocumentLastUpdatedDates();
   testProtectYourHeartEntryLinks();
   testNavigationAccessibilityAndAboutV2();
+  testDemoVideoDocumentation();
 
   console.log('All docs tests passed.');
 }
@@ -300,7 +301,7 @@ function testDocsThemeSwitcher() {
   assert.ok(jaPrivacy.includes('Cookieやアクセス解析も使用しません'));
   assert.ok(jaPrivacy.includes('閲覧履歴、閲覧URL'));
   assert.ok(enPrivacy.includes('localStorage'));
-  assert.match(enPrivacy, /do not use\s+cookies or analytics/u);
+  assert.match(enPrivacy, /theme feature does not use cookies or analytics/u);
   assert.match(enPrivacy, /browsing history,\s+pages or URLs viewed/u);
 }
 
@@ -515,8 +516,8 @@ function testStep8ManualImageUpdates() {
     '※画面内のバージョン番号は画面撮影時点のものです。バージョン番号の違いは操作方法に影響ありません。';
   const englishVersionNote =
     'Note: The version number shown in screenshots reflects the version at the time of capture and does not affect these instructions.';
-  const japaneseManualDate = '最終更新日：<time datetime="2026-12-04">2026年12月4日</time>';
-  const englishManualDate = 'Last updated: <time datetime="2026-12-04">December 4, 2026</time>';
+  const japaneseManualDate = '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>';
+  const englishManualDate = 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>';
 
   assertOrderedIncludes(jaManual, [
     './assets/img/manual/029_manual-popup-ja-off-auto.png',
@@ -900,7 +901,7 @@ function testProtectYourHeartGuide() {
   );
   assert.ok(html.includes('<h1>ことばうけみまもりで心を守る使い方</h1>'));
   assert.ok(html.includes('「今は見ない」「届いた言葉から少し距離を置く」という選択について'));
-  assert.ok(html.includes('最終更新日：<time datetime="2026-12-04">2026年12月4日</time>'));
+  assert.ok(html.includes('最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'));
   assert.ok(html.includes('X公式ヘルプ確認日：<time datetime="2026-07-15">2026年7月15日</time>'));
   assert.equal((html.match(/<h1>/gu) ?? []).length, 1);
   assert.ok(html.includes('class="toc" aria-labelledby="protect-your-heart-toc-title"'));
@@ -962,7 +963,7 @@ function testEnglishProtectYourHeartGuide() {
       'Choosing Not to Read Something Right Away, and Taking Some Distance from the Words You Receive'
     )
   );
-  assert.ok(html.includes('Last updated: <time datetime="2026-12-04">December 4, 2026</time>'));
+  assert.ok(html.includes('Last updated: <time datetime="2026-12-06">December 6, 2026</time>'));
   assert.ok(
     html.includes('X Help Center checked on: <time datetime="2026-07-16">July 16, 2026</time>')
   );
@@ -1017,11 +1018,11 @@ function testDocumentLastUpdatedDates() {
     const html = readDoc(pagePath);
     const date =
       pagePath === 'manual.html'
-        ? '最終更新日：<time datetime="2026-12-04">2026年12月4日</time>'
+        ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
         : pagePath === 'privacy.html'
-          ? '最終更新日：<time datetime="2026-09-10">2026年9月10日</time>'
+          ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
           : pagePath !== 'disclaimer.html'
-            ? '最終更新日：<time datetime="2026-12-04">2026年12月4日</time>'
+            ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
             : '最終更新日：<time datetime="2026-06-16">2026年6月16日</time>';
 
     assert.equal(countOccurrences(html, date), 1);
@@ -1032,11 +1033,11 @@ function testDocumentLastUpdatedDates() {
     const html = readDoc(pagePath);
     const date =
       pagePath === 'en/manual.html'
-        ? 'Last updated: <time datetime="2026-12-04">December 4, 2026</time>'
+        ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
         : pagePath === 'en/privacy.html'
-          ? 'Last updated: <time datetime="2026-09-10">September 10, 2026</time>'
+          ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
           : pagePath !== 'en/disclaimer.html'
-            ? 'Last updated: <time datetime="2026-12-04">December 4, 2026</time>'
+            ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
             : 'Last updated: <time datetime="2026-06-16">June 16, 2026</time>';
 
     assert.equal(countOccurrences(html, date), 1);
@@ -1109,6 +1110,9 @@ function testNavigationAccessibilityAndAboutV2() {
           /<li>\s*<a href="#([^"]+)">([^<]+)<\/a>(?:\s*<ul class="toc-sublist">([\s\S]*?)<\/ul>)?\s*<\/li>/gu
         )
       ];
+      if (page === 'manual.html') {
+        assert.equal(rows.shift()?.[1], 'demo-video');
+      }
       assert.deepEqual(
         rows.map((row) => row[1]),
         ids
@@ -1147,6 +1151,7 @@ function testNavigationAccessibilityAndAboutV2() {
         page === 'manual.html'
           ? [
               `${prefix ? '../' : './'}assets/js/theme-switcher.js`,
+              `${prefix ? '../' : './'}assets/js/demo-video.js`,
               `${prefix ? '../' : './'}assets/js/manual-image-modal.js`
             ]
           : [`${prefix ? '../' : './'}assets/js/theme-switcher.js`]
@@ -1218,7 +1223,10 @@ function testNavigationAccessibilityAndAboutV2() {
     assert.equal(/<iframe\b|<video\b|<embed\b/iu.test(about), false);
     assert.deepEqual(
       [...about.matchAll(/<script\b[^>]*src="([^"]+)"/gu)].map((m) => m[1]),
-      [`${prefix ? '../' : './'}assets/js/theme-switcher.js`]
+      [
+        `${prefix ? '../' : './'}assets/js/theme-switcher.js`,
+        `${prefix ? '../' : './'}assets/js/demo-video.js`
+      ]
     );
     if (prefix) {
       assertIncludesAll(about, [
@@ -1239,6 +1247,56 @@ function testNavigationAccessibilityAndAboutV2() {
       ]);
       assert.equal(about.includes('現時点で保存する設定値は'), false);
     }
+  }
+}
+
+function testDemoVideoDocumentation() {
+  const videoPages = ['about.html', 'manual.html', 'en/about.html', 'en/manual.html'];
+  const otherPages = [
+    'privacy.html',
+    'disclaimer.html',
+    'protect-your-heart.html',
+    'en/privacy.html',
+    'en/disclaimer.html',
+    'en/protect-your-heart.html'
+  ];
+  for (const page of [...videoPages, ...otherPages]) {
+    const html = readDoc(page);
+    const included = videoPages.includes(page);
+    assert.equal(/<iframe\b|<video\b|<embed\b/iu.test(html), false, page);
+    assert.equal(countOccurrences(html, 'id="demo-video"'), included ? 1 : 0, page);
+    assert.equal(html.includes('assets/js/demo-video.js'), included, page);
+    assert.equal(
+      /(?:preconnect|dns-prefetch|preload|prefetch)[^>]*(?:youtube|google)/iu.test(html),
+      false
+    );
+    assert.equal(/<img[^>]*(?:youtube|ytimg)/iu.test(html), false);
+    if (!included) continue;
+    const english = page.startsWith('en/');
+    const tocId = page.includes('manual') ? 'manual-toc-title' : 'about-toc-title';
+    assert.ok(html.indexOf('id="demo-video"') < html.indexOf('class="toc"'));
+    assert.ok(html.includes(`href="#${tocId}"`));
+    assert.ok(html.includes('<a href="#demo-video">'));
+    assert.ok(html.includes('data-video-show aria-describedby="demo-video-connection"'));
+    assert.ok(html.includes('data-video-action hidden'));
+    assert.ok(
+      html.includes('https://youtu.be/YwD8iIp97kE" target="_blank" rel="noopener noreferrer"')
+    );
+    assert.ok(
+      html.includes(
+        './privacy.html#youtube-embedded-video" target="_blank" rel="noopener noreferrer"'
+      )
+    );
+    assert.ok(html.includes(`https://policies.google.com/privacy?hl=${english ? 'en' : 'ja'}`));
+    assert.ok(html.includes(english ? 'Agree and show video' : '同意して動画を表示する'));
+  }
+  for (const prefix of ['', 'en/']) {
+    const html = readDoc(`${prefix}privacy.html`);
+    assert.equal(countOccurrences(html, 'id="youtube-embedded-video"'), 1);
+    assert.ok(html.includes('href="#youtube-embedded-video"'));
+    assert.ok(html.includes('class="toc-sublist"'));
+    assert.ok(html.includes('https://www.youtube.com/t/terms?hl='));
+    assert.ok(html.includes('YouTube'));
   }
 }
 
