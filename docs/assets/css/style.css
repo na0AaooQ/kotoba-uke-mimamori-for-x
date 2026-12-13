@@ -659,12 +659,12 @@ blockquote p + p {
   }
 
   .language-switcher {
-    justify-content: space-between;
+    justify-content: flex-end;
     width: 100%;
   }
 
   .theme-switcher {
-    justify-content: flex-start;
+    justify-content: flex-end;
     width: 100%;
   }
 
