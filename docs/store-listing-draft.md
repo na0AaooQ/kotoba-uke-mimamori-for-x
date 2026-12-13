@@ -1,5 +1,15 @@
 # Chrome Web Store 掲載文案ドラフト
 
+## 位置づけに関する注意事項 / Historical document notice
+
+本文書は、Chrome Web Storeへの正式版v1.0.0の提出に向けて作成された、過去の掲載文案ドラフトです。歴史的な記録として保存しています。
+
+現行バージョンの機能、プライバシーに関する説明、権限説明およびChrome Web Storeの掲載情報を示す正本ではありません。最新の情報については、実際のChrome Web Store掲載ページおよび日英公開資料をご確認ください。
+
+This document is a historical store listing draft prepared for the original v1.0.0 release on the Chrome Web Store.
+
+It is retained for reference and is not the authoritative source for current features, privacy disclosures, permission explanations, or store listing information. Please refer to the current Chrome Web Store listing and the public documentation in Japanese and English for up-to-date information.
+
 Google Chrome拡張機能「ことばうけみまもり｜Xことばに心のワンクッション」を、Chrome Web Storeへ正式版として提出するための掲載文案ドラフトです。
 
 ## 日本語

@@ -231,6 +231,7 @@ function runTests() {
   testProtectYourHeartEntryLinks();
   testNavigationAccessibilityAndAboutV2();
   testDemoVideoDocumentation();
+  testUsAvailabilityDocumentation();
 
   console.log('All docs tests passed.');
 }
@@ -516,8 +517,8 @@ function testStep8ManualImageUpdates() {
     '※画面内のバージョン番号は画面撮影時点のものです。バージョン番号の違いは操作方法に影響ありません。';
   const englishVersionNote =
     'Note: The version number shown in screenshots reflects the version at the time of capture and does not affect these instructions.';
-  const japaneseManualDate = '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>';
-  const englishManualDate = 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>';
+  const japaneseManualDate = '最終更新日：<time datetime="2026-12-13">2026年12月13日</time>';
+  const englishManualDate = 'Last updated: <time datetime="2026-12-13">December 13, 2026</time>';
 
   assertOrderedIncludes(jaManual, [
     './assets/img/manual/029_manual-popup-ja-off-auto.png',
@@ -570,15 +571,15 @@ function testDisclaimers() {
   const jaDisclaimer = readDoc('disclaimer.html');
   const enDisclaimer = readDoc('en/disclaimer.html');
 
-  assert.ok(jaDisclaimer.includes('最終更新日：<time datetime="2026-06-16">2026年6月16日</time>'));
+  assert.ok(jaDisclaimer.includes('最終更新日：<time datetime="2026-12-13">2026年12月13日</time>'));
   assert.equal(jaDisclaimer.includes('最終更新：2026年6月'), false);
-  assert.ok(jaDisclaimer.includes('ブラウザ内の固定的なルールベース'));
+  assert.ok(jaDisclaimer.includes('ブラウザ内の固定ルールによる判定'));
   assert.ok(jaDisclaimer.includes('正確性、完全性、有用性を保証するものではありません'));
   assert.ok(jaDisclaimer.includes('法令上責任を免れない場合を除きます'));
   assert.ok(jaDisclaimer.includes('X Corp.または関連会社が提供、承認、保証するものではありません'));
 
   assert.ok(
-    enDisclaimer.includes('Last updated: <time datetime="2026-06-16">June 16, 2026</time>')
+    enDisclaimer.includes('Last updated: <time datetime="2026-12-13">December 13, 2026</time>')
   );
   assert.equal(enDisclaimer.includes('Last updated: June 2026'), false);
   assert.ok(enDisclaimer.includes('fixed rule-based checks'));
@@ -843,12 +844,12 @@ function testRuleBasedExplanation() {
   const jaAbout = readDoc('about.html');
   const enAbout = readDoc('en/about.html');
 
-  assert.ok(jaAbout.includes('ブラウザ内に入っている固定的なルールベース'));
+  assert.ok(jaAbout.includes('標準の固定ルールによる判定は、日本語の表現を対象'));
   assert.ok(jaAbout.includes('外部AIサーバーへ送って解析するものではありません'));
   assert.ok(jaAbout.includes('判定は完全ではありません'));
   assert.ok(jaAbout.includes('投稿本文や判定結果を収集して、ルール改善に使うことはありません'));
 
-  assert.ok(enAbout.includes('fixed rule-based checks inside your browser'));
+  assert.ok(enAbout.includes('built-in fixed rules are designed to detect Japanese expressions'));
   assert.ok(enAbout.includes('external AI server'));
   assert.ok(enAbout.includes('This detection is not perfect'));
   assert.ok(enAbout.includes('Post text and detection results are not collected'));
@@ -901,7 +902,7 @@ function testProtectYourHeartGuide() {
   );
   assert.ok(html.includes('<h1>ことばうけみまもりで心を守る使い方</h1>'));
   assert.ok(html.includes('「今は見ない」「届いた言葉から少し距離を置く」という選択について'));
-  assert.ok(html.includes('最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'));
+  assert.ok(html.includes('最終更新日：<time datetime="2026-12-13">2026年12月13日</time>'));
   assert.ok(html.includes('X公式ヘルプ確認日：<time datetime="2026-07-15">2026年7月15日</time>'));
   assert.equal((html.match(/<h1>/gu) ?? []).length, 1);
   assert.ok(html.includes('class="toc" aria-labelledby="protect-your-heart-toc-title"'));
@@ -963,7 +964,7 @@ function testEnglishProtectYourHeartGuide() {
       'Choosing Not to Read Something Right Away, and Taking Some Distance from the Words You Receive'
     )
   );
-  assert.ok(html.includes('Last updated: <time datetime="2026-12-06">December 6, 2026</time>'));
+  assert.ok(html.includes('Last updated: <time datetime="2026-12-13">December 13, 2026</time>'));
   assert.ok(
     html.includes('X Help Center checked on: <time datetime="2026-07-16">July 16, 2026</time>')
   );
@@ -1004,11 +1005,11 @@ function testEnglishProtectYourHeartGuide() {
     '<a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>',
     '<a href="./disclaimer.html" target="_blank" rel="noopener noreferrer">Disclaimer</a>'
   ]);
-  assert.ok(
-    html.includes(
-      'href="https://words-watching-app.na0aaooq.com/en/consultation.html" target="_blank" rel="noopener noreferrer"'
-    )
+  assert.equal(
+    html.includes('https://words-watching-app.na0aaooq.com/en/consultation.html'),
+    false
   );
+  assert.equal(html.includes('support-resources'), false);
   assertOrderedIncludes(html, ENGLISH_DOCS_NAV_LINKS);
   assertGitHubRepositoryLink(html, 'View source code on GitHub');
 }
@@ -1016,14 +1017,7 @@ function testEnglishProtectYourHeartGuide() {
 function testDocumentLastUpdatedDates() {
   for (const pagePath of JAPANESE_PAGE_PATHS) {
     const html = readDoc(pagePath);
-    const date =
-      pagePath === 'manual.html'
-        ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
-        : pagePath === 'privacy.html'
-          ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
-          : pagePath !== 'disclaimer.html'
-            ? '最終更新日：<time datetime="2026-12-06">2026年12月6日</time>'
-            : '最終更新日：<time datetime="2026-06-16">2026年6月16日</time>';
+    const date = '最終更新日：<time datetime="2026-12-13">2026年12月13日</time>';
 
     assert.equal(countOccurrences(html, date), 1);
     assert.ok(html.indexOf(date) < html.indexOf('<main class="content-card">'));
@@ -1031,14 +1025,7 @@ function testDocumentLastUpdatedDates() {
 
   for (const pagePath of ENGLISH_PAGE_PATHS) {
     const html = readDoc(pagePath);
-    const date =
-      pagePath === 'en/manual.html'
-        ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
-        : pagePath === 'en/privacy.html'
-          ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
-          : pagePath !== 'en/disclaimer.html'
-            ? 'Last updated: <time datetime="2026-12-06">December 6, 2026</time>'
-            : 'Last updated: <time datetime="2026-06-16">June 16, 2026</time>';
+    const date = 'Last updated: <time datetime="2026-12-13">December 13, 2026</time>';
 
     assert.equal(countOccurrences(html, date), 1);
     assert.ok(html.indexOf(date) < html.indexOf('<main class="content-card">'));
@@ -1081,18 +1068,18 @@ function testNavigationAccessibilityAndAboutV2() {
     options: ['distance-terms', 'distance-terms-recovery'],
     cushion: ['cushion-guidance']
   };
-  const protectChildren = {
-    'repeated-contact': ['repeated-unwanted-dms'],
-    'x-safety-features': ['mute', 'block', 'direct-messages', 'reporting'],
-    'x-help-and-related-pages': [
-      'visibility-and-contact',
-      'reporting-and-x-rules',
-      'related-pages',
-      'support-resources'
-    ]
-  };
 
   for (const prefix of ['', 'en/']) {
+    const protectChildren = {
+      'repeated-contact': ['repeated-unwanted-dms'],
+      'x-safety-features': ['mute', 'block', 'direct-messages', 'reporting'],
+      'x-help-and-related-pages': [
+        'visibility-and-contact',
+        'reporting-and-x-rules',
+        'related-pages',
+        ...(prefix ? [] : ['support-resources'])
+      ]
+    };
     for (const [page, ids, children, tocId] of [
       ['manual.html', manualIds, manualChildren, 'manual-toc-title'],
       [
@@ -1298,6 +1285,180 @@ function testDemoVideoDocumentation() {
     assert.ok(html.includes('https://www.youtube.com/t/terms?hl='));
     assert.ok(html.includes('YouTube'));
   }
+}
+
+function testUsAvailabilityDocumentation() {
+  for (const prefix of ['', 'en/']) {
+    const en = prefix === 'en/';
+    const about = readDoc(`${prefix}about.html`);
+    const manual = readDoc(`${prefix}manual.html`);
+    const privacy = readDoc(`${prefix}privacy.html`);
+    const disclaimer = readDoc(`${prefix}disclaimer.html`);
+    const protect = readDoc(`${prefix}protect-your-heart.html`);
+    assertIncludesAll(
+      about,
+      en
+        ? [
+            'built-in fixed rules are designed to detect Japanese expressions',
+            'changing the display language to English does not enable built-in detection of English expressions',
+            'words, short phrases, or hashtags in English as well as Japanese',
+            "Matching is performed regardless of the extension's display language"
+          ]
+        : [
+            '標準の固定ルールによる判定は、日本語の表現を対象',
+            '表示言語を英語に変更しても、標準の固定ルールが英語の表現に対応するわけではありません',
+            '英語の言葉・短いフレーズ・ハッシュタグも登録できます',
+            '表示言語にかかわらず、登録した文字列との一致を確認します'
+          ]
+    );
+    assertIncludesAll(
+      manual,
+      en
+        ? [
+            'built-in fixed rules are designed to detect Japanese expressions',
+            'Changing the display language does not change the language targeted by these rules',
+            'words, short phrases, or hashtags in English as well as Japanese',
+            'Existing entries cannot be edited directly',
+            'delete the existing entry and then register the new text',
+            "Text matching for “Words you'd like some distance from” does not use regular expressions, semantic search, or AI"
+          ]
+        : [
+            '標準の固定ルールによる判定は日本語の表現を対象',
+            '表示言語を変更しても判定対象言語は変わりません',
+            '英語の言葉・短いフレーズ・ハッシュタグも登録できます',
+            '登録済みの言葉を直接編集することはできません',
+            '対象の言葉を削除してから、新しい言葉を登録',
+            '「距離を置きたい言葉」の一致確認では、正規表現'
+          ]
+    );
+    assertIncludesAll(
+      disclaimer,
+      en
+        ? [
+            'fixed rule-based checks and text matching',
+            'built-in fixed rules are designed to detect Japanese expressions',
+            'does not judge their meaning or harmfulness'
+          ]
+        : [
+            '固定ルールによる判定や、利用者さまが登録した',
+            '標準の固定ルールは日本語の表現を対象',
+            '言葉の意味や危険性を判断するものではありません'
+          ]
+    );
+    assertIncludesAll(
+      protect,
+      en
+        ? [
+            'fixed rules and text matching against your registered',
+            'These checks are intended only as supportive measures',
+            'If there is an immediate threat to your life or physical safety, contact your local emergency services.'
+          ]
+        : [
+            '固定ルールによる判定や、利用者自身が登録した',
+            'これらは補助的な判定であるため',
+            '緊急の場合は110番',
+            'https://words-watching-app.na0aaooq.com/consultation.html'
+          ]
+    );
+    if (en) assert.equal(/call 110|consultation page|support-resources/iu.test(protect), false);
+    const ids = [
+      'limited-use',
+      'github-pages',
+      'youtube-embedded-video',
+      'chrome-web-store-analytics'
+    ];
+    const toc = /<section class="toc"[\s\S]*?<\/section>/u.exec(privacy)?.[0];
+    assert.ok(toc);
+    for (const id of ids) {
+      assert.equal(countOccurrences(privacy, `id="${id}"`), 1);
+      assert.ok(toc.includes(`href="#${id}"`));
+    }
+    assertOrderedIncludes(
+      privacy.slice(privacy.indexOf('<section id="network">')),
+      ids.slice(1).map((id) => `id="${id}"`)
+    );
+    const tocRows = [
+      ...toc.matchAll(
+        /<li>\s*<a href="#([^"]+)">[^<]+<\/a>\s*<ul class="toc-sublist">([\s\S]*?)<\/ul>\s*<\/li>/gu
+      )
+    ];
+    const childIds = (parent) => {
+      const row = tocRows.find((match) => match[1] === parent);
+      assert.ok(row, `Privacy contents missing child items for ${parent}`);
+      return [...row[2].matchAll(/<a href="#([^"]+)">/gu)].map((match) => match[1]);
+    };
+    assert.deepEqual(childIds('no-action'), ['limited-use']);
+    assert.deepEqual(childIds('network'), [
+      'github-pages',
+      'youtube-embedded-video',
+      'chrome-web-store-analytics'
+    ]);
+    const analytics = /<h3 id="chrome-web-store-analytics">[\s\S]*?(?=<\/section>)/u.exec(
+      privacy
+    )?.[0];
+    assert.ok(analytics);
+    assertIncludesAll(
+      analytics,
+      en
+        ? [
+            'The developer does not use data from this GA4 property for advertising or ad personalization.',
+            "X post text processed by the extension, detection results, registered “Words you'd like some distance from,” and match results are not sent to this GA4 property by the extension."
+          ]
+        : [
+            '開発者は、このGA4のデータを広告配信や広告のパーソナライズの目的で利用していません。',
+            '拡張機能本体が判定するXの投稿本文、判定結果、登録した「距離を置きたい言葉」、一致結果等を、このGA4へ送信することはありません。'
+          ]
+    );
+    assertIncludesAll(
+      privacy,
+      en
+        ? [
+            "GitHub records and stores visitors' IP addresses for security purposes",
+            'listing page views, traffic sources, and installations',
+            'managed by Google',
+            'access data is restricted',
+            'reports that could identify individual users',
+            'advertising or ad personalization',
+            'do not add analytics functionality to the extension itself',
+            'match results are not sent to this GA4 property',
+            'including the <a href=',
+            'Limited Use requirements'
+          ]
+        : [
+            'セキュリティ上の目的で訪問者のIPアドレスが記録・保存',
+            '掲載ページの閲覧、アクセス元、インストール等',
+            'Googleによって管理',
+            '設定変更やデータへのアクセスには制限',
+            '個々の利用者様を識別するレポートへのアクセスも制限',
+            '広告のパーソナライズの目的で利用していません',
+            '拡張機能本体にアクセス解析機能を追加するものではありません',
+            '一致結果等を、このGA4へ送信することはありません',
+            '限定的な使用（Limited Use）'
+          ]
+    );
+    const lang = en ? 'en' : 'ja';
+    for (const url of [
+      'https://developer.chrome.com/docs/webstore/program-policies/limited-use',
+      'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection',
+      'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+      `https://policies.google.com/privacy?hl=${lang}`,
+      `https://developer.chrome.com/docs/webstore/google-analytics?hl=${lang}`,
+      `https://support.google.com/analytics/answer/7667196?hl=${lang}`,
+      `https://portfolio.na0aaooq.com/${en ? 'en/' : ''}privacy.html`
+    ])
+      assert.ok(privacy.includes(`href="${url}" target="_blank" rel="noopener noreferrer"`), url);
+    const contact = `https://portfolio.na0aaooq.com/${en ? 'en/' : ''}contact.html`;
+    assert.ok(privacy.includes(`href="${contact}"`));
+    assert.ok(privacy.includes(`>${contact}</a>`));
+  }
+  assertIncludesAll(readDoc('store-listing-draft.md'), [
+    '過去の掲載文案ドラフト',
+    '現行バージョンの機能',
+    '正本ではありません',
+    'historical store listing draft',
+    'original v1.0.0',
+    'not the authoritative source'
+  ]);
 }
 
 function getQuickGuide(html) {
