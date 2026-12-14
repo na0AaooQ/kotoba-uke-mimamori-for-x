@@ -115,11 +115,13 @@ for (const language of ['ja', 'en']) {
   const frame = ui.stage.children[0];
   assert.equal(
     frame.src,
-    `https://www.youtube-nocookie.com/embed/YwD8iIp97kE?autoplay=0&controls=1&playsinline=1&hl=${language}`
+    `https://www.youtube-nocookie.com/embed/EQ9FqL-3gOs?autoplay=0&controls=1&playsinline=1&hl=${language}`
   );
   assert.equal(
     frame.title,
-    language === 'en' ? 'Kotoba Uke Mimamori demo video' : 'ことばうけみまもりの操作イメージ動画'
+    language === 'en'
+      ? 'Kotoba Uke Mimamori Service Introduction Video'
+      : 'ことばうけみまもりのサービス紹介動画'
   );
   assert.equal(frame.width, '560');
   assert.equal(frame.height, '315');
