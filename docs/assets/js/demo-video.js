@@ -56,12 +56,12 @@
         player.height = '315';
         player.loading = 'eager';
         player.title = english
-          ? 'Kotoba Uke Mimamori demo video'
-          : 'ことばうけみまもりの操作イメージ動画';
+          ? 'Kotoba Uke Mimamori Service Introduction Video'
+          : 'ことばうけみまもりのサービス紹介動画';
         player.referrerPolicy = 'strict-origin-when-cross-origin';
         player.allow = 'encrypted-media; picture-in-picture; fullscreen';
         player.allowFullscreen = true;
-        player.src = `https://www.youtube-nocookie.com/embed/YwD8iIp97kE?autoplay=0&controls=1&playsinline=1&hl=${english ? 'en' : 'ja'}`;
+        player.src = `https://www.youtube-nocookie.com/embed/EQ9FqL-3gOs?autoplay=0&controls=1&playsinline=1&hl=${english ? 'en' : 'ja'}`;
         frame = player;
         stage.appendChild(player);
         placeholder.hidden = true;
