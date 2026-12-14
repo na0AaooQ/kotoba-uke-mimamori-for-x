@@ -1017,10 +1017,9 @@ function testEnglishProtectYourHeartGuide() {
 function testDocumentLastUpdatedDates() {
   for (const pagePath of JAPANESE_PAGE_PATHS) {
     const html = readDoc(pagePath);
-    const date =
-      pagePath === 'about.html' || pagePath === 'manual.html'
-        ? '最終更新日：<time datetime="2026-12-14">2026年12月14日</time>'
-        : '最終更新日：<time datetime="2026-12-13">2026年12月13日</time>';
+    const date = ['about.html', 'manual.html', 'privacy.html'].includes(pagePath)
+      ? '最終更新日：<time datetime="2026-12-14">2026年12月14日</time>'
+      : '最終更新日：<time datetime="2026-12-13">2026年12月13日</time>';
 
     assert.equal(countOccurrences(html, date), 1);
     assert.ok(html.indexOf(date) < html.indexOf('<main class="content-card">'));
@@ -1028,10 +1027,9 @@ function testDocumentLastUpdatedDates() {
 
   for (const pagePath of ENGLISH_PAGE_PATHS) {
     const html = readDoc(pagePath);
-    const date =
-      pagePath === 'en/about.html' || pagePath === 'en/manual.html'
-        ? 'Last updated: <time datetime="2026-12-14">December 14, 2026</time>'
-        : 'Last updated: <time datetime="2026-12-13">December 13, 2026</time>';
+    const date = ['en/about.html', 'en/manual.html', 'en/privacy.html'].includes(pagePath)
+      ? 'Last updated: <time datetime="2026-12-14">December 14, 2026</time>'
+      : 'Last updated: <time datetime="2026-12-13">December 13, 2026</time>';
 
     assert.equal(countOccurrences(html, date), 1);
     assert.ok(html.indexOf(date) < html.indexOf('<main class="content-card">'));
@@ -1295,6 +1293,16 @@ function testDemoVideoDocumentation() {
   for (const prefix of ['', 'en/']) {
     const html = readDoc(`${prefix}privacy.html`);
     assert.equal(countOccurrences(html, 'id="youtube-embedded-video"'), 1);
+    const videoSection = /<h3 id="youtube-embedded-video">[\s\S]*?(?=<h3|<\/section>)/u.exec(
+      html
+    )?.[0];
+    assert.ok(videoSection);
+    const expected = prefix
+      ? 'The About and How to Use pages of this public documentation website contain a service introduction video embedded using YouTube&apos;s Privacy Enhanced Mode.'
+      : 'この公開資料Webサイトのサービス説明ページおよび操作マニュアルには、YouTubeのプライバシー強化モードを使用したサービス紹介動画を掲載しています。';
+    const oldWording = prefix ? 'contain demo videos embedded' : '操作イメージ動画';
+    assert.ok(videoSection.includes(expected));
+    assert.equal(videoSection.includes(oldWording), false);
     assert.ok(html.includes('href="#youtube-embedded-video"'));
     assert.ok(html.includes('class="toc-sublist"'));
     assert.ok(html.includes('https://www.youtube.com/t/terms?hl='));
